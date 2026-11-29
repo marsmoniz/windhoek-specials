@@ -385,6 +385,7 @@ body { padding-bottom: 84px; }
       .view-panel { display: none; margin-top: 28px; }
       body[data-tab="favorites"] #view-favorites,
       body[data-tab="post"] #view-post,
+      body[data-tab="bundle"] #view-bundle,
       body[data-tab="account"] #view-account { display: block; }
       body:not([data-tab="search"]) .board-flow { display: none !important; }
       body:not([data-tab="search"]) .to-top { display: none; }
@@ -535,6 +536,23 @@ body { padding-bottom: 84px; }
         .alert-switch { background: #3a3227; border-color: #554a38; }
         .alert-switch[aria-checked="true"] { background: #57068c; border-color: #8a4fd0; }
       }
+
+      /* ---------- Shop bundle page: a separate page inside the app, opened
+         from POST ("Promote your shop"). Keeps the bundle and its payment
+         details off the main board so nothing gets cluttered. ---------- */
+      .bundle-back { margin-top: 0; }
+      .bundle-head { margin-top: 16px; }
+      .bundle-price { margin: 0; font-size: 34px; font-weight: 900; letter-spacing: -.02em; color: var(--ink) !important; }
+      .bundle-price span { font-size: 15px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0; }
+      .bundle-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+      .bundle-list li { position: relative; padding-left: 30px; font-size: 15.5px; line-height: 1.45; }
+      .bundle-list li::before {
+        content: "✓"; position: absolute; left: 0; top: 0;
+        width: 21px; height: 21px; border-radius: 50%;
+        background: #57068c; color: #fff; font-size: 12.5px; font-weight: 800;
+        display: flex; align-items: center; justify-content: center;
+      }
+      a.btn-whatsapp { text-decoration: none; }
     </style>
   </head>
   <body data-tab="search">
@@ -806,6 +824,32 @@ body { padding-bottom: 84px; }
           <button class="btn-whatsapp" type="submit">Send via WhatsApp for approval</button>
           <p class="panel-status" id="postStatus" role="status"></p>
         </form>
+        <div class="panel-card">
+          <h3>Run a shop? Promote it</h3>
+          <p>The weekly shop bundle puts your special at the top of the board, boosts your pin on the map and gives you a slot in the Friday best-of-the-week broadcast — N$100 a week.</p>
+          <button class="btn-primary" type="button" id="promoteBtn">See the shop bundle →</button>
+        </div>
+      </section>
+
+      <section class="view-panel" id="view-bundle" aria-label="Promote your shop — the weekly bundle">
+        <button class="btn-ghost bundle-back" type="button" id="bundleBackBtn">← Back to Post</button>
+        <div class="sec-head bundle-head">
+          <h2>Promote your shop</h2>
+        </div>
+        <p class="panel-note">One seasonal bundle for shops that want to stand out on the board. It runs for one week at a time.</p>
+        <div class="panel-card">
+          <p class="bundle-price">N$100 <span>per week</span></p>
+          <ul class="bundle-list">
+            <li><strong>Featured spot</strong> — your special sits at the top of the deals board for the week.</li>
+            <li><strong>Boosted map pin</strong> — your shop's pin stands out on the SEE MAP map.</li>
+            <li><strong>Friday broadcast</strong> — a slot in the Friday best-of-the-week broadcast.</li>
+          </ul>
+        </div>
+        <div class="panel-card">
+          <h3>How to pay</h3>
+          <p>Payment is by EFT only. No bank details are shown in the app — tap the button below to message on WhatsApp, and you'll get the payment details privately in the chat. Once your payment lands, you'll get a confirmation on WhatsApp and your shop goes live in the bundle for the week.</p>
+          <a class="btn-whatsapp" href="https://wa.me/447513752116?text=Hi%2C%20I%27d%20like%20the%20Windhoek%20Specials%20shop%20bundle%20(N%24100%2Fweek)%20%E2%80%94%20please%20send%20me%20the%20EFT%20payment%20details." target="_blank" rel="noopener">Ask about the bundle on WhatsApp — 0751 375 2116</a>
+        </div>
       </section>
 
       <section class="view-panel" id="view-account" aria-label="Your account">
@@ -1473,7 +1517,7 @@ body { padding-bottom: 84px; }
       function setTab(tab, stay) {
         document.body.dataset.tab = tab;
         dockItems.forEach(function (it) {
-          var on = it.dataset.tab === tab;
+          var on = it.dataset.tab === tab || (tab === "bundle" && it.dataset.tab === "post");
           it.classList.toggle("active", on);
           if (on) it.setAttribute("aria-current", "page"); else it.removeAttribute("aria-current");
         });
@@ -1525,10 +1569,16 @@ body { padding-bottom: 84px; }
         if (val("postDetails")) lines.push("Details: " + val("postDetails"));
         if (val("postName")) lines.push("From: " + val("postName"));
         if (val("postPhone")) lines.push("Phone: " + val("postPhone"));
-        window.open("https://wa.me/264812004185?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+        window.open("https://wa.me/447513752116?text=" + encodeURIComponent(lines.join("\n")), "_blank");
         var st = document.getElementById("postStatus");
         if (st) st.textContent = "WhatsApp opened with your listing — press send there, and the owner will check it before it goes on the board.";
       });
+
+      /* --- Shop bundle: a separate page inside the app, opened from POST --- */
+      var promoteBtn = document.getElementById("promoteBtn");
+      if (promoteBtn) promoteBtn.addEventListener("click", function () { setTab("bundle"); });
+      var bundleBackBtn = document.getElementById("bundleBackBtn");
+      if (bundleBackBtn) bundleBackBtn.addEventListener("click", function () { setTab("post"); });
 
       /* --- ACCOUNT: just a name, saved on this phone --- */
       var profileNameInput = document.getElementById("profileName");
