@@ -400,6 +400,7 @@ body { padding-bottom: 84px; }
       body[data-tab="favorites"] #view-favorites,
       body[data-tab="post"] #view-post,
       body[data-tab="bundle"] #view-bundle,
+      body[data-tab="lists"] #view-lists,
       body[data-tab="account"] #view-account { display: block; }
       body:not([data-tab="search"]) .board-flow { display: none !important; }
       body:not([data-tab="search"]) .to-top { display: none; }
@@ -1041,6 +1042,59 @@ body { padding-bottom: 84px; }
         text-transform: uppercase; color: #ffffff;
       }
 
+      /* ---------- Shopping lists: entry card on the board + the lists page ---------- */
+      .lists-entry {
+        display: block; width: 100%; text-align: left; cursor: pointer;
+        background: #ffffff; color: #000000;
+        border: 1px solid #000000; border-radius: 0;
+        padding: 28px 24px; margin-top: 44px;
+        font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      .lists-entry:hover { background: #f5f5f5; }
+      .lists-entry-title {
+        display: block;
+        font-family: "Cormorant Garamond", "Didot", Georgia, serif;
+        font-size: clamp(34px, 7.5vw, 46px); font-weight: 400; line-height: 1.02; color: #000000;
+      }
+      .lists-entry-title em { font-style: italic; font-weight: 400; }
+      .lists-entry-note {
+        display: block; margin-top: 10px; max-width: 56ch;
+        font-size: 15px; line-height: 1.6; color: #595959;
+      }
+      .lists-entry-go {
+        display: inline-block; margin-top: 16px;
+        font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #000000;
+        border-bottom: 1px solid #000000; padding-bottom: 2px;
+      }
+      .shop-list .shop-list-valid {
+        font-size: 12px; font-weight: 600; letter-spacing: .14em;
+        text-transform: uppercase; color: #000000; margin-top: 8px;
+      }
+      .shop-list-items { list-style: none; margin: 18px 0 0; padding: 0; }
+      .shop-list-items li {
+        display: flex; align-items: baseline; gap: 16px;
+        padding: 13px 0; border-bottom: 1px solid #e5e5e5;
+      }
+      .shop-list-items .sl-name { font-size: 15.5px; line-height: 1.5; color: #000000; }
+      .shop-list-items .sl-price {
+        margin-left: auto; flex: none; white-space: nowrap;
+        font-family: "Cormorant Garamond", "Didot", Georgia, serif;
+        font-size: 23px; font-weight: 500; line-height: 1; color: #000000;
+      }
+      .shop-list-total {
+        display: flex; align-items: baseline; gap: 16px;
+        padding: 16px 0 2px;
+      }
+      .shop-list-total .sl-total-label {
+        font-size: 12px; font-weight: 700; letter-spacing: .16em;
+        text-transform: uppercase; color: #000000;
+      }
+      .shop-list-total .sl-total-price {
+        margin-left: auto; flex: none; white-space: nowrap;
+        font-family: "Cormorant Garamond", "Didot", Georgia, serif;
+        font-size: 32px; font-weight: 500; line-height: 1; color: #000000;
+      }
+
       /* ---------- Back to top ---------- */
       .to-top {
         background: #000000; color: #ffffff; border: 1px solid #000000;
@@ -1053,6 +1107,61 @@ body { padding-bottom: 84px; }
         .app-actions { gap: 12px; }
         .app-filter-btn, .app-map-btn { min-height: 50px; font-size: 12px; }
       }
+
+      /* ---------- Lists page (#view-lists): explicit FLORINS overrides ----------
+         Scoped to the lists page only, so no other page changes. The base
+         .panel-card / .btn-whatsapp / .btn-ghost rules were not enough here:
+         this block forces sharp white hairline cards, Cormorant headings
+         with an italic second line, and solid black rectangular buttons. */
+      #view-lists {
+        background: #ffffff; color: #000000;
+        font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      #view-lists p, #view-lists li, #view-lists span,
+      #view-lists .panel-note, #view-lists .shop-list-valid,
+      #view-lists .shop-list-items .sl-name,
+      #view-lists .shop-list-total .sl-total-label {
+        font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        color: #000000;
+      }
+      #view-lists .panel-note { line-height: 1.7; }
+      #view-lists .panel-card.shop-list {
+        background: #ffffff !important; color: #000000;
+        border: 1px solid #e5e5e5 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 26px 22px 22px; margin-top: 24px;
+      }
+      #view-lists .sec-head h2,
+      #view-lists .panel-card.shop-list h3 {
+        font-family: "Cormorant Garamond", "Didot", Georgia, serif !important;
+        font-weight: 400; letter-spacing: 0; color: #000000; background: #ffffff;
+      }
+      #view-lists .sec-head h2 { line-height: 1.02; }
+      #view-lists .panel-card.shop-list h3 {
+        font-size: clamp(30px, 6.5vw, 38px); line-height: 1.05; margin: 0;
+      }
+      #view-lists .sec-head h2 em,
+      #view-lists .panel-card.shop-list h3 em { font-style: italic; font-weight: 400; }
+      #view-lists .shop-list .shop-list-valid {
+        font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 12px; font-weight: 600; letter-spacing: .14em;
+        text-transform: uppercase; color: #000000; margin-top: 10px;
+      }
+      #view-lists .shop-list-items li { border-bottom: 1px solid #e5e5e5; }
+      #view-lists .shop-list-total { border-top: 1px solid #e5e5e5; margin-top: 0; }
+      #view-lists .btn-whatsapp, #view-lists a.btn-whatsapp,
+      #view-lists .btn-ghost, #view-lists #listsBackBtn {
+        background: #000000 !important; color: #ffffff !important;
+        border: 1px solid #000000 !important;
+        border-radius: 0 !important; box-shadow: none !important;
+        font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+        font-size: 12.5px; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase;
+        text-decoration: none;
+      }
+      #view-lists #listsBackBtn { margin-top: 0; }
+      #view-lists .btn-whatsapp { width: 100%; }
     </style>
   </head>
   <body data-tab="search">
@@ -1164,6 +1273,12 @@ body { padding-bottom: 84px; }
     </div>
 
     <main class="wrap board-flow" id="board">
+      <button class="lists-entry" id="listsEntryBtn" type="button" aria-label="Open the shopping lists page">
+        <span class="lists-entry-title">Shopping <em>lists</em></span>
+        <span class="lists-entry-note">Two ready-made lists from deals already on this board — the SUPERSPAR payday basket and TOPS weekend drinks. Both free, each with a one-tap WhatsApp send.</span>
+        <span class="lists-entry-go">See the lists →</span>
+      </button>
+
       <section class="board" data-section="groceries">
         <div class="sec-head groceries-head">
           <h2>Groceries — <em>SUPERSPAR</em></h2>
@@ -1369,6 +1484,44 @@ body { padding-bottom: 84px; }
           </div>
           <p class="panel-status" id="alertStatus" role="status"></p>
           <p>One thing to know: alerts only work while the app is open on your phone. They can't pop up while the app is closed.</p>
+        </div>
+      </section>
+
+      <section class="view-panel" id="view-lists" aria-label="Shopping lists">
+        <button class="btn-ghost bundle-back" type="button" id="listsBackBtn">← Back to the board</button>
+        <div class="sec-head bundle-head">
+          <h2>Shopping <em>lists</em></h2>
+        </div>
+        <p class="panel-note">Two ready-made lists, built from deals already on the board. Both are free — tap the button under a list to send it on WhatsApp.</p>
+
+        <div class="panel-card shop-list">
+          <h3>Payday basket — <em>SUPERSPAR</em></h3>
+          <p class="shop-list-valid">Valid 23 Nov – 6 Dec 2026</p>
+          <ul class="shop-list-items">
+            <li><span class="sl-name">Top Score Maize Meal 10kg + Polana Pasta 5kg + Sugar King Brown Sugar 10kg (combo)</span><span class="sl-price">N$470.00</span></li>
+            <li><span class="sl-name">SPAR Sunflower Oil 4L</span><span class="sl-price">N$149.99</span></li>
+            <li><span class="sl-name">SPAR Parboiled Rice 2kg</span><span class="sl-price">N$32.99</span></li>
+            <li><span class="sl-name">KOO Baked Beans in Tomato Sauce 400g</span><span class="sl-price">N$30.00</span></li>
+            <li><span class="sl-name">Crosse &amp; Blackwell Tangy Mayonnaise 750g</span><span class="sl-price">N$42.99</span></li>
+            <li><span class="sl-name">Bokomo Vetkoek Wheat Flour 2.5kg</span><span class="sl-price">N$38.99</span></li>
+            <li><span class="sl-name">Jacobs Krönung Instant Coffee 200g/230g</span><span class="sl-price">N$179.99</span></li>
+            <li><span class="sl-name">Kellogg's Corn Flakes 1kg</span><span class="sl-price">N$74.99</span></li>
+            <li><span class="sl-name">SPAR UHT Long Life Milk 6x1L</span><span class="sl-price">N$119.99</span></li>
+          </ul>
+          <div class="shop-list-total"><span class="sl-total-label">Total</span><span class="sl-total-price">N$1,139.93</span></div>
+          <a class="btn-whatsapp" id="paydaySendBtn" href="#" target="_blank" rel="noopener">Send this list on WhatsApp</a>
+        </div>
+
+        <div class="panel-card shop-list">
+          <h3>Weekend drinks — <em>TOPS at SPAR</em></h3>
+          <p class="shop-list-valid">Valid 23 Nov – 6 Dec 2026 · 18+ only</p>
+          <ul class="shop-list-items">
+            <li><span class="sl-name">Carnival 3L (Sweet Red / Dry White / Classic Red / Sweet Rosé / Sweet White)</span><span class="sl-price">N$109.99</span></li>
+            <li><span class="sl-name">Red Square Crushed + Clover Cranberry Krush cans 6x440ml</span><span class="sl-price">N$129.99</span></li>
+            <li><span class="sl-name">J.C. Le Roux Premium Sparkling Wine 750ml</span><span class="sl-price">N$94.99</span></li>
+          </ul>
+          <div class="shop-list-total"><span class="sl-total-label">Total</span><span class="sl-total-price">N$334.97</span></div>
+          <a class="btn-whatsapp" id="drinksSendBtn" href="#" target="_blank" rel="noopener">Send this list on WhatsApp</a>
         </div>
       </section>
     </div>
@@ -2029,7 +2182,7 @@ body { padding-bottom: 84px; }
       function setTab(tab, stay) {
         document.body.dataset.tab = tab;
         dockItems.forEach(function (it) {
-          var on = it.dataset.tab === tab || (tab === "bundle" && it.dataset.tab === "post");
+          var on = it.dataset.tab === tab || (tab === "bundle" && it.dataset.tab === "post") || (tab === "lists" && it.dataset.tab === "search");
           it.classList.toggle("active", on);
           if (on) it.setAttribute("aria-current", "page"); else it.removeAttribute("aria-current");
         });
@@ -2091,6 +2244,19 @@ body { padding-bottom: 84px; }
       if (promoteBtn) promoteBtn.addEventListener("click", function () { setTab("bundle"); });
       var bundleBackBtn = document.getElementById("bundleBackBtn");
       if (bundleBackBtn) bundleBackBtn.addEventListener("click", function () { setTab("post"); });
+
+      /* --- Shopping lists: a separate page inside the app, opened from the
+             board's "Shopping lists" card. Both lists are free; each carries
+             a one-tap WhatsApp send — a plain wa.me share, not the owner's
+             number — with the list, its prices and its total. --- */
+      var listsEntryBtn = document.getElementById("listsEntryBtn");
+      if (listsEntryBtn) listsEntryBtn.addEventListener("click", function () { setTab("lists"); });
+      var listsBackBtn = document.getElementById("listsBackBtn");
+      if (listsBackBtn) listsBackBtn.addEventListener("click", function () { setTab("search"); });
+      var paydaySendBtn = document.getElementById("paydaySendBtn");
+      if (paydaySendBtn) paydaySendBtn.href = "https://wa.me/?text=" + encodeURIComponent("Payday basket — SUPERSPAR, valid to Sun 6 Dec: maize+pasta+sugar combo N$470, sunflower oil 4L N$149.99, rice 2kg N$32.99, baked beans N$30, mayo N$42.99, flour N$38.99, Jacobs coffee N$179.99, Corn Flakes N$74.99, UHT milk 6x1L N$119.99. Total N$1,139.93. From Windhoek Specials.");
+      var drinksSendBtn = document.getElementById("drinksSendBtn");
+      if (drinksSendBtn) drinksSendBtn.href = "https://wa.me/?text=" + encodeURIComponent("Weekend drinks — TOPS at SPAR, valid to Sun 6 Dec: Carnival 3L N$109.99, Red Square 6x440ml N$129.99, J.C. Le Roux 750ml N$94.99. Total N$334.97. From Windhoek Specials.");
 
       /* --- ACCOUNT: just a name, saved on this phone --- */
       var profileNameInput = document.getElementById("profileName");
